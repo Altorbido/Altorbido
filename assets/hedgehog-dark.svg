@@ -3,12 +3,11 @@
 <style>
 
 @keyframes up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@keyframes grow { from { transform: scaleX(0); } to { transform: none; } }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .up { animation: up .7s ease-out both; }
 .fade { animation: fade .6s ease-out both; }
-.bar { transform-box: fill-box; transform-origin: left center;
-        animation: grow .9s cubic-bezier(.3,0,.2,1) both; }
+.curve { stroke-dasharray: 1; animation: draw 1.4s cubic-bezier(.6,0,.2,1) both; }
 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 </style>
@@ -21,17 +20,23 @@
   <text x="64" y="196">diminishing-returns curve to every Meta, Google and TikTok</text>
   <text x="64" y="222">campaign and re-splits the daily budget to match.</text>
 </g>
-<g class="up" style="animation-delay:0.90s"><rect x="64" y="272" width="180" height="104" rx="12" fill="#0f2d4d" stroke="#1d3a5c"/><text x="82" y="314" fill="#ffffff" font-size="28" font-weight="700" letter-spacing="-.6">+5.3%</text><text x="82" y="340" fill="#7a8ba3" font-size="13">predicted revenue,</text><text x="82" y="358" fill="#7a8ba3" font-size="13">same budget</text></g><g class="up" style="animation-delay:1.05s"><rect x="260" y="272" width="180" height="104" rx="12" fill="#0f2d4d" stroke="#1d3a5c"/><text x="278" y="314" fill="#ffffff" font-size="28" font-weight="700" letter-spacing="-.6">3</text><text x="278" y="340" fill="#7a8ba3" font-size="13">ad platforms in</text><text x="278" y="358" fill="#7a8ba3" font-size="13">one plan</text></g><g class="up" style="animation-delay:1.20s"><rect x="456" y="272" width="180" height="104" rx="12" fill="#0f2d4d" stroke="#1d3a5c"/><text x="474" y="314" fill="#ffffff" font-size="28" font-weight="700" letter-spacing="-.6">87</text><text x="474" y="340" fill="#7a8ba3" font-size="13">automated tests,</text><text x="474" y="358" fill="#7a8ba3" font-size="13">CI on every push</text></g>
-<g class="fade" style="animation-delay:.3s">
-  <text x="860" y="78" fill="#ffffff" font-size="15" font-weight="600">Where the budget goes</text>
-  <rect x="860" y="92" width="10" height="10" rx="3" fill="#6b7a90"/>
-  <text x="876" y="101" fill="#7a8ba3" font-size="12.5">Today</text>
-  <rect x="930" y="92" width="10" height="10" rx="3" fill="#8b85ff"/>
-  <text x="946" y="101" fill="#7a8ba3" font-size="12.5">Plan</text>
-</g>
-<text class="fade" style="animation-delay:0.50s" x="846" y="137" text-anchor="end" fill="#adbdcc" font-size="13">Prospecting · Meta</text><text class="fade" style="animation-delay:0.62s" x="846" y="181" text-anchor="end" fill="#adbdcc" font-size="13">Spark Ads · TikTok</text><text class="fade" style="animation-delay:0.74s" x="846" y="225" text-anchor="end" fill="#adbdcc" font-size="13">Search Brand · Google</text><text class="fade" style="animation-delay:0.86s" x="846" y="269" text-anchor="end" fill="#adbdcc" font-size="13">Retargeting · Meta</text><text class="fade" style="animation-delay:0.98s" x="846" y="313" text-anchor="end" fill="#adbdcc" font-size="13">Search Generic · Google</text><text class="fade" style="animation-delay:1.10s" x="846" y="357" text-anchor="end" fill="#adbdcc" font-size="13">Performance Max · Google</text>
-<rect class="bar" style="animation-delay:0.50s" x="860" y="122" width="58.1" height="10" rx="3" fill="#6b7a90"/><rect class="bar" style="animation-delay:0.75s" x="860" y="135" width="116.1" height="10" rx="3" fill="#8b85ff"/><rect class="bar" style="animation-delay:0.62s" x="860" y="166" width="37.8" height="10" rx="3" fill="#6b7a90"/><rect class="bar" style="animation-delay:0.87s" x="860" y="179" width="75.7" height="10" rx="3" fill="#8b85ff"/><rect class="bar" style="animation-delay:0.74s" x="860" y="210" width="38.3" height="10" rx="3" fill="#6b7a90"/><rect class="bar" style="animation-delay:0.99s" x="860" y="223" width="60.1" height="10" rx="3" fill="#8b85ff"/><rect class="bar" style="animation-delay:0.86s" x="860" y="254" width="62.4" height="10" rx="3" fill="#6b7a90"/><rect class="bar" style="animation-delay:1.11s" x="860" y="267" width="48.3" height="10" rx="3" fill="#8b85ff"/><rect class="bar" style="animation-delay:0.98s" x="860" y="298" width="86.8" height="10" rx="3" fill="#6b7a90"/><rect class="bar" style="animation-delay:1.23s" x="860" y="311" width="64.0" height="10" rx="3" fill="#8b85ff"/><rect class="bar" style="animation-delay:1.10s" x="860" y="342" width="270.0" height="10" rx="3" fill="#6b7a90"/><rect class="bar" style="animation-delay:1.35s" x="860" y="355" width="189.2" height="10" rx="3" fill="#8b85ff"/>
-<text class="fade" style="animation-delay:1.6s" x="860" y="410" fill="#7a8ba3" font-size="12">Daily spend per campaign, demo account</text>
+<g class="up" style="animation-delay:0.90s"><rect x="64" y="272" width="180" height="104" rx="12" fill="#0f2d4d" stroke="#1d3a5c"/><text x="82" y="308" fill="#ffffff" font-size="17" font-weight="650">Response curves</text><text x="82" y="334" fill="#7a8ba3" font-size="13">Hill and log models,</text><text x="82" y="352" fill="#7a8ba3" font-size="13">with carry-over</text></g><g class="up" style="animation-delay:1.05s"><rect x="260" y="272" width="180" height="104" rx="12" fill="#0f2d4d" stroke="#1d3a5c"/><text x="278" y="308" fill="#ffffff" font-size="17" font-weight="650">Guardrailed plans</text><text x="278" y="334" fill="#7a8ba3" font-size="13">limits per campaign,</text><text x="278" y="352" fill="#7a8ba3" font-size="13">no wild jumps</text></g><g class="up" style="animation-delay:1.20s"><rect x="456" y="272" width="180" height="104" rx="12" fill="#0f2d4d" stroke="#1d3a5c"/><text x="474" y="308" fill="#ffffff" font-size="17" font-weight="650">Agency ready</text><text x="474" y="334" fill="#7a8ba3" font-size="13">client workspaces</text><text x="474" y="352" fill="#7a8ba3" font-size="13">and client logins</text></g>
 <text class="up" style="animation-delay:1.4s" x="64" y="410" fill="#8b85ff" font-size="15" font-weight="600">View the repository  →</text>
+
+<g class="fade" style="animation-delay:.3s">
+  <text x="770" y="78" fill="#ffffff" font-size="15" font-weight="600">How it decides</text>
+  <rect x="770" y="92" width="10" height="10" rx="3" fill="#6b7a90"/>
+  <text x="786" y="101" fill="#7a8ba3" font-size="12.5">Saturated campaign</text>
+  <rect x="920" y="92" width="10" height="10" rx="3" fill="#8b85ff"/>
+  <text x="936" y="101" fill="#7a8ba3" font-size="12.5">Room to grow</text>
+  <path d="M770 124 V380 H1136" fill="none" stroke="#16365a" stroke-width="2"/>
+  <text x="1136" y="402" text-anchor="end" fill="#7a8ba3" font-size="12">Spend</text>
+  <text x="760" y="132" text-anchor="end" fill="#7a8ba3" font-size="12">Return</text>
+</g>
+<path class="curve" style="animation-delay:.5s" d="M770 380 C 800 230, 860 150, 1136 140" pathLength="1" fill="none" stroke="#6b7a90" stroke-width="3.5" stroke-linecap="round"/>
+<path class="curve" style="animation-delay:.7s" d="M770 380 C 930 378, 1040 330, 1136 190" pathLength="1" fill="none" stroke="#8b85ff" stroke-width="3.5" stroke-linecap="round"/>
+<circle r="8" fill="#6b7a90" stroke="#6b7a90" stroke-width="3"><animateMotion path="M770 380 C 800 230, 860 150, 1136 140" begin="0s" dur="3s" fill="freeze" calcMode="spline" keyPoints="0.78;0.78;0.5" keyTimes="0;.47;1" keySplines="0 0 1 1;.5 0 .2 1"/></circle>
+<circle r="8" fill="#0a2540" stroke="#8b85ff" stroke-width="3"><animateMotion path="M770 380 C 930 378, 1040 330, 1136 190" begin="0s" dur="3s" fill="freeze" calcMode="spline" keyPoints="0.42;0.42;0.72" keyTimes="0;.47;1" keySplines="0 0 1 1;.5 0 .2 1"/></circle>
+<text class="fade" style="animation-delay:2.2s" x="770" y="410" fill="#7a8ba3" font-size="12">Budget moves from flat curves to steep ones.</text>
 
 </svg>

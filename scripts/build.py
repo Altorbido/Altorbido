@@ -134,63 +134,55 @@ def banner(t: dict[str, str]) -> str:
 
 # ------------------------------------------------------------------ featured project
 
-# Daily spend per campaign on Hedgehog's synthetic demo account: today vs plan.
-CAMPAIGNS = [
-    ("Prospecting · Meta", 408, 815),
-    ("Spark Ads · TikTok", 265, 531),
-    ("Search Brand · Google", 269, 422),
-    ("Retargeting · Meta", 438, 339),
-    ("Search Generic · Google", 609, 449),
-    ("Performance Max · Google", 1895, 1328),
+# No figures on the profile: the card explains the idea instead of quoting demo results.
+TILES = [
+    ("Response curves", "Hill and log models,", "with carry-over"),
+    ("Guardrailed plans", "limits per campaign,", "no wild jumps"),
+    ("Agency ready", "client workspaces", "and client logins"),
 ]
 
 
 def featured(t: dict[str, str]) -> str:
     w, h = 1200, 440
     left = 64
-    chart_x, chart_w = 860, 270
-    top, row = 120, 44
-    scale = chart_w / max(max(n, p) for _, n, p in CAMPAIGNS)
+    x0, y0, x1 = 770, 380, 1136  # chart origin and right edge
 
-    bars, labels = [], []
-    for i, (name, now, plan) in enumerate(CAMPAIGNS):
-        y = top + i * row
-        delay = 0.5 + i * 0.12
-        labels.append(f'<text class="fade" style="animation-delay:{delay:.2f}s" x="{chart_x - 14}" '
-                      f'y="{y + 17}" text-anchor="end" fill="{t["ink2"]}" font-size="13">'
-                      f'{escape(name)}</text>')
-        bars.append(
-            f'<rect class="bar" style="animation-delay:{delay:.2f}s" x="{chart_x}" y="{y + 2}" '
-            f'width="{now * scale:.1f}" height="10" rx="3" fill="{t["now"]}"/>'
-            f'<rect class="bar" style="animation-delay:{delay + 0.25:.2f}s" x="{chart_x}" y="{y + 15}" '
-            f'width="{plan * scale:.1f}" height="10" rx="3" fill="{t["plan"]}"/>'
-        )
-
-    stats = [("+5.3%", "predicted revenue,", "same budget"),
-             ("3", "ad platforms in", "one plan"),
-             ("87", "automated tests,", "CI on every push")]
     tiles = []
-    for i, (value, l1, l2) in enumerate(stats):
+    for i, (title, l1, l2) in enumerate(TILES):
         x = left + i * 196
         d = 0.9 + i * 0.15
         tiles.append(
             f'<g class="up" style="animation-delay:{d:.2f}s">'
             f'<rect x="{x}" y="272" width="180" height="104" rx="12" fill="{t["tile"]}" '
             f'stroke="{t["border"]}"/>'
-            f'<text x="{x + 18}" y="314" fill="{t["ink"]}" font-size="28" font-weight="700" '
-            f'letter-spacing="-.6">{escape(value)}</text>'
-            f'<text x="{x + 18}" y="340" fill="{t["ink3"]}" font-size="13">{escape(l1)}</text>'
-            f'<text x="{x + 18}" y="358" fill="{t["ink3"]}" font-size="13">{escape(l2)}</text></g>'
+            f'<text x="{x + 18}" y="308" fill="{t["ink"]}" font-size="17" font-weight="650">'
+            f'{escape(title)}</text>'
+            f'<text x="{x + 18}" y="334" fill="{t["ink3"]}" font-size="13">{escape(l1)}</text>'
+            f'<text x="{x + 18}" y="352" fill="{t["ink3"]}" font-size="13">{escape(l2)}</text></g>'
+        )
+
+    # Two campaigns: one already flat (saturated), one still climbing.
+    flat = f"M{x0} {y0} C {x0 + 30} 230, {x0 + 90} 150, {x1} 140"
+    steep = f"M{x0} {y0} C {x0 + 160} {y0 - 2}, {x0 + 270} 330, {x1} 190"
+
+    def mover(path: str, color: str, start: float, end: float, ring: bool) -> str:
+        fill = t["bg"] if ring else color
+        return (
+            f'<circle r="8" fill="{fill}" stroke="{color}" stroke-width="3">'
+            # On its curve from the first frame; waits for the curves to draw, then slides.
+            f'<animateMotion path="{path}" begin="0s" dur="3s" fill="freeze" '
+            f'calcMode="spline" keyPoints="{start};{start};{end}" keyTimes="0;.47;1" '
+            f'keySplines="0 0 1 1;.5 0 .2 1"/>'
+            f'</circle>'
         )
 
     style = f"""
 {fade_up()}
-@keyframes grow {{ from {{ transform: scaleX(0); }} to {{ transform: none; }} }}
 @keyframes fade {{ from {{ opacity: 0; }} to {{ opacity: 1; }} }}
+@keyframes draw {{ from {{ stroke-dashoffset: 1; }} to {{ stroke-dashoffset: 0; }} }}
 .up {{ animation: up .7s ease-out both; }}
 .fade {{ animation: fade .6s ease-out both; }}
-.bar {{ transform-box: fill-box; transform-origin: left center;
-        animation: grow .9s cubic-bezier(.3,0,.2,1) both; }}
+.curve {{ stroke-dasharray: 1; animation: draw 1.4s cubic-bezier(.6,0,.2,1) both; }}
 """
     body = f"""
 <rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="23.5" fill="{t['bg']}" stroke="{t['border']}"/>
@@ -202,17 +194,23 @@ def featured(t: dict[str, str]) -> str:
   <text x="{left}" y="222">campaign and re-splits the daily budget to match.</text>
 </g>
 {''.join(tiles)}
-<g class="fade" style="animation-delay:.3s">
-  <text x="{chart_x}" y="78" fill="{t['ink']}" font-size="15" font-weight="600">Where the budget goes</text>
-  <rect x="{chart_x}" y="92" width="10" height="10" rx="3" fill="{t['now']}"/>
-  <text x="{chart_x + 16}" y="101" fill="{t['ink3']}" font-size="12.5">Today</text>
-  <rect x="{chart_x + 70}" y="92" width="10" height="10" rx="3" fill="{t['plan']}"/>
-  <text x="{chart_x + 86}" y="101" fill="{t['ink3']}" font-size="12.5">Plan</text>
-</g>
-{''.join(labels)}
-{''.join(bars)}
-<text class="fade" style="animation-delay:1.6s" x="{chart_x}" y="410" fill="{t['ink3']}" font-size="12">Daily spend per campaign, demo account</text>
 <text class="up" style="animation-delay:1.4s" x="{left}" y="410" fill="{t['accent']}" font-size="15" font-weight="600">View the repository  →</text>
+
+<g class="fade" style="animation-delay:.3s">
+  <text x="{x0}" y="78" fill="{t['ink']}" font-size="15" font-weight="600">How it decides</text>
+  <rect x="{x0}" y="92" width="10" height="10" rx="3" fill="{t['now']}"/>
+  <text x="{x0 + 16}" y="101" fill="{t['ink3']}" font-size="12.5">Saturated campaign</text>
+  <rect x="{x0 + 150}" y="92" width="10" height="10" rx="3" fill="{t['plan']}"/>
+  <text x="{x0 + 166}" y="101" fill="{t['ink3']}" font-size="12.5">Room to grow</text>
+  <path d="M{x0} 124 V{y0} H{x1}" fill="none" stroke="{t['grid']}" stroke-width="2"/>
+  <text x="{x1}" y="{y0 + 22}" text-anchor="end" fill="{t['ink3']}" font-size="12">Spend</text>
+  <text x="{x0 - 10}" y="132" text-anchor="end" fill="{t['ink3']}" font-size="12">Return</text>
+</g>
+<path class="curve" style="animation-delay:.5s" d="{flat}" pathLength="1" fill="none" stroke="{t['now']}" stroke-width="3.5" stroke-linecap="round"/>
+<path class="curve" style="animation-delay:.7s" d="{steep}" pathLength="1" fill="none" stroke="{t['plan']}" stroke-width="3.5" stroke-linecap="round"/>
+{mover(flat, t['now'], 0.78, 0.5, ring=False)}
+{mover(steep, t['plan'], 0.42, 0.72, ring=True)}
+<text class="fade" style="animation-delay:2.2s" x="{x0}" y="410" fill="{t['ink3']}" font-size="12">Budget moves from flat curves to steep ones.</text>
 """
     return svg(w, h, "Featured project: Hedgehog, budget reallocation for paid media", body, style)
 

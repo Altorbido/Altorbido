@@ -10,7 +10,7 @@ guessing from average ROAS.
 <a href="https://github.com/Altorbido/hedgehog">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/hedgehog-dark.svg">
-    <img src="assets/hedgehog-light.svg" width="100%" alt="Featured project: Hedgehog. Fits a diminishing-returns curve to every Meta, Google and TikTok campaign and re-splits the daily budget. Predicts +5.3% revenue on the same budget on its demo account.">
+    <img src="assets/hedgehog-light.svg" width="100%" alt="Featured project: Hedgehog. Fits a diminishing-returns curve to every Meta, Google and TikTok campaign and re-splits the daily budget.">
   </picture>
 </a>
 
