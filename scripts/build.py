@@ -28,13 +28,13 @@ THEMES = {
     },
 }
 
-# Stripe-style gradient blobs: (colour, cx, cy, r, drift x, drift y, seconds)
+# Gradient blobs, green-led like the Hedgehog site: (colour, cx, cy, r, drift x, drift y, s)
 BLOBS = [
-    ("#a960ee", 860, 60, 230, 120, 60, 16),
-    ("#ff333d", 1120, 300, 200, -140, -50, 19),
-    ("#90e0ff", 1000, 40, 190, -90, 110, 14),
-    ("#ffcb57", 760, 330, 170, 150, -70, 21),
-    ("#635bff", 1180, 120, 210, -160, 80, 17),
+    ("#8fe3ff", 860, 60, 230, 170, 90, 11),
+    ("#12c98f", 1100, 260, 220, -200, -80, 13),
+    ("#3fd0c9", 760, 300, 170, 190, -90, 10),
+    ("#b6f36a", 1000, 340, 190, -150, -110, 15),
+    ("#635bff", 1180, 80, 200, -190, 110, 12),
 ]
 
 REDUCED = "@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }"
@@ -105,7 +105,7 @@ def banner(t: dict[str, str]) -> str:
 <g clip-path="url(#card)">
   <rect width="{w}" height="{h}" fill="{t['bg']}"/>
   <g clip-path="url(#band)">
-    <rect x="600" width="600" height="{h}" fill="#a960ee"/>
+    <rect x="600" width="600" height="{h}" fill="#1fc99a"/>
     <g filter="url(#blur)">{''.join(blobs)}</g>
     <g stroke="#ffffff" stroke-opacity=".16" stroke-width="1">
       <line x1="600" y1="110" x2="1200" y2="110"/><line x1="600" y1="200" x2="1200" y2="200"/>
