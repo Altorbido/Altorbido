@@ -1,27 +1,27 @@
-### Hi, I'm Hesham 👋
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img src="assets/banner-light.svg" width="100%" alt="Hesham Hazem, growth engineer. I build tools that help businesses scale ad spend profitably.">
+</picture>
 
-I'm a growth engineer. My day job is scaling businesses with paid ads, and I build
-the tools I wish I had: software that tells you where the next ad dollar should go,
-and shows its reasoning.
+I work on scaling businesses with paid ads, and I build the software I wish I had: tools
+that say where the next ad dollar should go and show their reasoning, instead of
+guessing from average ROAS.
 
-### What I'm building
+<a href="https://github.com/Altorbido/hedgehog">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hedgehog-dark.svg">
+    <img src="assets/hedgehog-light.svg" width="100%" alt="Featured project: Hedgehog. Fits a diminishing-returns curve to every Meta, Google and TikTok campaign and re-splits the daily budget. Predicts +5.3% revenue on the same budget on its demo account.">
+  </picture>
+</a>
 
-**[Hedgehog](https://github.com/Altorbido/hedgehog)** is a budget reallocation engine
-for Meta, Google and TikTok ads. Most budget calls are made on *average* ROAS, which says
-nothing about what the *next* dollar will do. Hedgehog fits a diminishing-returns curve to
-every campaign and re-splits the daily budget until the next dollar earns about the same
-everywhere.
+**[Hedgehog](https://github.com/Altorbido/hedgehog)** fits response curves (Hill and log
+models with adstock) to each campaign, then moves budget until the next dollar earns about
+the same everywhere, within guardrails. Agencies get per-client dashboards and read-only
+client logins. Next up: direct Meta, Google Ads and TikTok API connectors.
 
-- Response curves (Hill and log models with adstock), chosen per campaign by AIC
-- A constrained optimiser with guardrails, so it never recommends a reckless jump
-- Agency workspaces: per-client dashboards and read-only client logins
-- Next: direct Meta, Google Ads and TikTok API connectors
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/toolkit-dark.svg">
+  <img src="assets/toolkit-light.svg" width="100%" alt="Toolkit. Engineering: Python, FastAPI, pandas, NumPy, SciPy, SQLAlchemy, Alembic, HTMX, Plotly, pytest. Growth: Meta Ads, Google Ads, TikTok Ads, tracking and attribution, budget allocation, creative testing.">
+</picture>
 
-### What I work with
-
-Python · FastAPI · pandas / NumPy / SciPy · SQLAlchemy · HTMX · Plotly ·
-Meta Ads · Google Ads · TikTok Ads · tracking and attribution
-
-### Find me
-
-[heshamhazem.com](https://heshamhazem.com) · [LinkedIn](https://www.linkedin.com/in/heshamhazem/)
+[heshamhazem.com](https://heshamhazem.com) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/heshamhazem/)
