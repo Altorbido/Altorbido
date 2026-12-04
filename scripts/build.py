@@ -1,17 +1,38 @@
 """Build the animated profile SVGs (light and dark) into ../assets.
 
-GitHub renders README images as <img>, so the SVGs can't run scripts or load web
-fonts: everything here is CSS keyframes and SMIL, with a system font stack.
+GitHub renders README images as <img>, so the SVGs can't run scripts or fetch web
+fonts: everything here is CSS keyframes and SMIL, with a system font stack. The
+one exception is the wordmark face (Fira Sans ExtraBold, like the Hedgehog site),
+embedded as a data URI. It is cut down to just the wordmark letters:
+
+    pyftsubset FiraSans-ExtraBold.ttf --text="Hesham Hazemhedgehog" --flavor=woff \\
+        --layout-features=kern,liga --no-hinting --desubroutinize \\
+        --output-file=fonts/fira-sans-800-wordmark.woff
+
+Fira Sans is under the SIL Open Font License; see fonts/OFL.txt.
 Run: python scripts/build.py
 """
 
 from __future__ import annotations
 
+import base64
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-OUT = Path(__file__).resolve().parent.parent / "assets"
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "assets"
 FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+WORDMARK_FONT = ROOT / "fonts" / "fira-sans-800-wordmark.woff"
+
+
+def wordmark_face() -> str:
+    """@font-face for the embedded wordmark font, plus the class that uses it."""
+    data = base64.b64encode(WORDMARK_FONT.read_bytes()).decode("ascii")
+    return (
+        "@font-face { font-family: 'Hedgehog Wordmark'; font-weight: 800; "
+        f"src: url(data:font/woff;base64,{data}) format('woff'); }}\n"
+        f".wm {{ font-family: 'Hedgehog Wordmark', {FONT}; font-weight: 800; }}"
+    )
 
 THEMES = {
     "light": {
@@ -73,6 +94,7 @@ def banner(t: dict[str, str]) -> str:
     # A diminishing-returns curve drawn across the gradient: Hedgehog's whole idea.
     curve = ("M 760 292 C 840 280, 900 220, 960 168 S 1060 92, 1150 78")
     style = f"""
+{wordmark_face()}
 {fade_up()}
 {chr(10).join(keyframes)}
 @keyframes draw {{ from {{ stroke-dashoffset: 1; }} to {{ stroke-dashoffset: 0; }} }}
@@ -122,8 +144,8 @@ def banner(t: dict[str, str]) -> str:
 <text class="eyebrow" x="64" y="92" fill="{t['eyebrow']}" font-size="15" font-weight="700"
       letter-spacing="2.4">GROWTH ENGINEER</text>
 <g clip-path="url(#wipe)">
-  <text x="60" y="176" fill="{t['ink']}" font-size="78" font-weight="700"
-        letter-spacing="-2.4">Hesham Hazem</text>
+  <text class="wm" x="60" y="176" fill="{t['ink']}" font-size="80"
+        letter-spacing="-3">Hesham Hazem</text>
 </g>
 <text class="sub1" x="64" y="226" fill="{t['ink2']}" font-size="23">I build tools that help businesses</text>
 <text class="sub2" x="64" y="258" fill="{t['ink2']}" font-size="23">scale ad spend profitably.<tspan class="caret" fill="{t['accent']}" font-weight="300"> |</tspan></text>
@@ -177,6 +199,7 @@ def featured(t: dict[str, str]) -> str:
         )
 
     style = f"""
+{wordmark_face()}
 {fade_up()}
 @keyframes fade {{ from {{ opacity: 0; }} to {{ opacity: 1; }} }}
 @keyframes draw {{ from {{ stroke-dashoffset: 1; }} to {{ stroke-dashoffset: 0; }} }}
@@ -187,7 +210,7 @@ def featured(t: dict[str, str]) -> str:
     body = f"""
 <rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="23.5" fill="{t['bg']}" stroke="{t['border']}"/>
 <text class="up" x="{left}" y="78" fill="{t['eyebrow']}" font-size="14" font-weight="700" letter-spacing="2.2">FEATURED PROJECT</text>
-<text class="up" style="animation-delay:.1s" x="{left}" y="128" fill="{t['ink']}" font-size="44" font-weight="700" letter-spacing="-1.2">Hedgehog</text>
+<text class="up" style="animation-delay:.1s" x="{left}" y="128" fill="{t['ink']}" font-size="50" letter-spacing="-2"><tspan class="wm">hedgehog</tspan></text>
 <g class="up" style="animation-delay:.25s" fill="{t['ink2']}" font-size="18">
   <text x="{left}" y="170">Finds where the next ad dollar works hardest. It fits a</text>
   <text x="{left}" y="196">diminishing-returns curve to every Meta, Google and TikTok</text>
